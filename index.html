@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🌹</title>
+    <style>
+        /* --- Page Setup --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #06080d; /* Ultra dark ink background for maximum contrast */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 600px;
+            height: 750px;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Sophisticated Animations --- */
+        .stem {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawStem 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* Group layer animations for natural blooming stagger */
+        .petal-layer-back {
+            transform-origin: center;
+            transform: scale(0);
+            animation: bloom 2s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+        }
+
+        .petal-layer-front {
+            transform-origin: center;
+            transform: scale(0);
+            animation: bloom 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+        }
+
+        .leaf, .center-bud {
+            transform-origin: center;
+            transform: scale(0);
+            animation: bloom 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+        }
+
+        .text-fade {
+            font-size: 24px;
+            font-weight: bold;
+            fill: #ffffff;
+            letter-spacing: 5px;
+            opacity: 0;
+            animation: fadeInText 3s ease-in forwards;
+            animation-delay: 3.5s;
+        }
+
+        /* --- Staggered Timings --- */
+        .delay-stem-main  { animation-delay: 0.0s; }
+        .delay-stem-left  { animation-delay: 0.4s; }
+        .delay-stem-right { animation-delay: 0.6s; }
+
+        .delay-flower-main { animation-delay: 1.2s; }
+        .delay-flower-left { animation-delay: 1.8s; }
+        .delay-flower-right { animation-delay: 2.3s; }
+
+        /* Secondary internal delays for the front layers to bloom just after the back layers */
+        .layer-front-offset { animation-delay: calc(inherit + 0.3s); }
+
+        @keyframes drawStem { to { stroke-dashoffset: 0; } }
+        @keyframes bloom { to { transform: scale(1); } }
+        @keyframes fadeInText { to { opacity: 0.8; } }
+    </style>
+</head>
+<body>
+
+<div class="canvas-container">
+    <svg viewBox="0 0 500 750">
+        
+        <defs>
+            <filter id="petal-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.6"/>
+            </filter>
+
+            <radialGradient id="petal-back-grad" cx="50%" cy="85%" r="85%" fx="50%" fy="100%">
+                <stop offset="0%" stop-color="#e62232" />    
+                <stop offset="50%" stop-color="#b30016" />   
+                <stop offset="90%" stop-color="#59000b" />   
+                <stop offset="100%" stop-color="#260004" />  
+            </radialGradient>
+            
+            <radialGradient id="petal-front-grad" cx="50%" cy="75%" r="80%" fx="50%" fy="90%">
+                <stop offset="0%" stop-color="#ff5263" />    
+                <stop offset="35%" stop-color="#e61228" />   
+                <stop offset="80%" stop-color="#8c0011" />   
+                <stop offset="100%" stop-color="#400008" />  
+            </radialGradient>
+
+            <linearGradient id="leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#418a33" />
+                <stop offset="50%" stop-color="#24591b" />
+                <stop offset="100%" stop-color="#0f260b" />
+            </linearGradient>
+        </defs>
+
+        <g id="bouquet-group">
+            
+            <circle cx="250" cy="350" r="180" fill="#ff0033" opacity="0.04" filter="blur(65px)"/>
+
+            <path class="stem delay-stem-left" d="M 250 630 Q 160 510 160 370" fill="none" stroke="#163811" stroke-width="4.5" stroke-linecap="round"/>
+            <path class="stem delay-stem-right" d="M 250 630 Q 340 520 340 400" fill="none" stroke="#163811" stroke-width="4" stroke-linecap="round"/>
+            <path class="stem delay-stem-main" d="M 250 630 L 250 210" fill="none" stroke="#1f4f18" stroke-width="6" stroke-linecap="round"/>
+
+            <path class="leaf delay-flower-main" d="M 250 450 Q 160 420 185 490 Z" fill="url(#leaf-grad)" transform-origin="250 450"/>
+            <path class="leaf delay-flower-main" d="M 250 360 Q 340 330 315 400 Z" fill="url(#leaf-grad)" transform-origin="250 360"/>
+            <path class="leaf delay-flower-left" d="M 185 470 Q 100 460 125 510 Z" fill="url(#leaf-grad)" transform-origin="185 470"/>
+            <path class="leaf delay-flower-right" d="M 315 480 Q 400 470 375 520 Z" fill="url(#leaf-grad)" transform-origin="315 480"/>
+
+
+            <g transform="translate(160, 370) scale(0.85)">
+                <g class="petal-layer-back delay-flower-left" filter="url(#petal-shadow)">
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(0)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(90)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(180)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(270)"/>
+                </g>
+                <g class="petal-layer-front delay-flower-left" style="animation-delay: 2.1s;" filter="url(#petal-shadow)">
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(45) scale(0.85)"/>
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(135) scale(0.85)"/>
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(225) scale(0.85)"/>
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(315) scale(0.85)"/>
+                </g>
+                <circle class="center-bud delay-flower-left" style="animation-delay: 2.3s;" cx="0" cy="0" r="9" fill="#d46a00"/>
+            </g>
+
+
+            <g transform="translate(340, 400) scale(0.78)">
+                <g class="petal-layer-back delay-flower-right" filter="url(#petal-shadow)">
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(30)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(120)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(210)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-back-grad)" transform="rotate(300)"/>
+                </g>
+                <g class="petal-layer-front delay-flower-right" style="animation-delay: 2.6s;" filter="url(#petal-shadow)">
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(75) scale(0.85)"/>
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(165) scale(0.85)"/>
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(255) scale(0.85)"/>
+                    <path d="M 0 0 C -30 -65, 30 -65, 0 0" fill="url(#petal-front-grad)" transform="rotate(345) scale(0.85)"/>
+                </g>
+                <circle class="center-bud delay-flower-right" style="animation-delay: 2.8s;" cx="0" cy="0" r="8" fill="#bd5300"/>
+            </g>
+
+
+            <g transform="translate(250, 210) scale(1.25)">
+                <g class="petal-layer-back delay-flower-main" filter="url(#petal-shadow)">
+                    <path d="M 0 0 C -40 -85, 40 -85, 0 0" fill="url(#petal-back-grad)" transform="rotate(10)"/>
+                    <path d="M 0 0 C -40 -85, 40 -85, 0 0" fill="url(#petal-back-grad)" transform="rotate(100)"/>
+                    <path d="M 0 0 C -40 -85, 40 -85, 0 0" fill="url(#petal-back-grad)" transform="rotate(190)"/>
+                    <path d="M 0 0 C -40 -85, 40 -85, 0 0" fill="url(#petal-back-grad)" transform="rotate(280)"/>
+                </g>
+                <g class="petal-layer-front delay-flower-main" style="animation-delay: 1.5s;" filter="url(#petal-shadow)">
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-front-grad)" transform="rotate(55) scale(0.85)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-front-grad)" transform="rotate(145) scale(0.85)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-front-grad)" transform="rotate(235) scale(0.85)"/>
+                    <path d="M 0 0 C -35 -75, 35 -75, 0 0" fill="url(#petal-front-grad)" transform="rotate(325) scale(0.85)"/>
+                </g>
+                <circle class="center-bud delay-flower-main" style="animation-delay: 1.7s;" cx="0" cy="0" r="11" fill="#f1bc11"/>
+            </g>
+
+
+            <text class="text-fade" x="250" y="700" text-anchor="middle">For You</text>
+
+        </g>
+    </svg>
+</div>
+
+</body>
+</html>
